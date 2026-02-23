@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "637120721786",
+    "project_id": "tubes-app-154ce",
+    "storage_bucket": "tubes-app-154ce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:637120721786:android:5610b1e09cb7009820dcc3",
+        "android_client_info": {
+          "package_name": "com.example.tubesapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnA5YcUGyRrmoi8_Y0s2NBA7TUBNlyuRg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

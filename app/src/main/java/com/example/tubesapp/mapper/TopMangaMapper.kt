@@ -22,7 +22,7 @@ fun TopMangaDto.toDomain() : TopManga {
 }
 
 //mapping dari domain/ui ke database room
-fun TopManga.toReadListEntity(): ReadList{
+fun TopManga.toReadListEntity(uid: String): ReadList{
     return ReadList(
         id = this.id,
         tittle = this.tittle,
@@ -32,7 +32,8 @@ fun TopManga.toReadListEntity(): ReadList{
         synopsis = this.synopsis,
         type = this.type,
         imageUrl = this.images,
-        score = this.score
+        score = this.score,
+        userId = uid
 
     )
 }

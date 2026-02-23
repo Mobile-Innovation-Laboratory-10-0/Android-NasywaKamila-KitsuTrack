@@ -6,6 +6,7 @@ data class TopAnimeDto(
     @SerializedName("mal_id") val malId : Int?,
     @SerializedName("title") val title: String,
     @SerializedName("type") val type : String?,
+    @SerializedName("synopsis") val synopsis : String?,
     @SerializedName("episodes") val episodes : Int?,
     @SerializedName("score") val score : Double?,
     @SerializedName("rank") val rank : Int?,

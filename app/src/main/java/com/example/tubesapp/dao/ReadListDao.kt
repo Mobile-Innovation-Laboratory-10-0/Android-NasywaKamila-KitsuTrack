@@ -10,11 +10,11 @@ import kotlinx.coroutines.flow.Flow
 interface ReadListDao {
     @Insert
     suspend fun insertReadList(readList : ReadList)
-    @Query("SELECT * FROM read_list")
-    fun getAllReadList(): Flow<List<ReadList>>
-    @Query("DELETE FROM read_list WHERE id = :id")
-    suspend fun deleteReadList(id : Int)
-    @Query("SELECT COUNT(*) > 0 FROM read_list WHERE id = :id")
-    fun isInReadList(id : Int): Flow<Boolean>
+    @Query("SELECT * FROM read_list WHERE userId = :uid")
+    fun getAllReadList(uid: String): Flow<List<ReadList>>
+    @Query("DELETE FROM read_list WHERE id = :id AND userId = :uid")
+    suspend fun deleteReadList(id : Int, uid: String)
+    @Query("SELECT COUNT(*) > 0 FROM read_list WHERE id = :id AND userId = :uid")
+    fun isInReadList(id : Int, uid: String): Flow<Boolean>
 
 }

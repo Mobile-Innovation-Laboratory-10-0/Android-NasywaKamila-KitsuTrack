@@ -69,8 +69,9 @@ fun MainScreen(
             }
         }
     ) { innerPadding->
+        val modifierWithPadding = Modifier.padding(innerPadding)
         when(selectedItem){
-            0 -> HomepageScreen(navController = navController, modifier = Modifier.padding(innerPadding))
+            0 -> HomepageScreen(navController = navController, modifier = modifierWithPadding)
             1 -> MyListScreen(navController = navController)
             2 -> ProfileScreen(navController = navController)
         }

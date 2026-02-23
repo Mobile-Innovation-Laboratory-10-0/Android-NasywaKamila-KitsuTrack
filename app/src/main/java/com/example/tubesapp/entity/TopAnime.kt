@@ -7,5 +7,6 @@ data class TopAnime(
     val episodes : Int?,
     val score : Double?,
     val rank : Int?,
-    val imageUrl: String
+    val imageUrl: String,
+    val synopsis : String?
 )

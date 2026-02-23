@@ -12,11 +12,18 @@ import com.example.tubesapp.repository.ReadListRepository
 import com.example.tubesapp.repository.TopAnimeRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.example.tubesapp.mapper.toReadListEntity
+import kotlinx.coroutines.flow.flowOf
 
 class HomepageViewModel(
-    private val mangaRepository: TopMangaRepository, private val readListRepository: ReadListRepository,
-    private val animeRepository: TopAnimeRepository) : ViewModel()
-{
+    private val mangaRepository: TopMangaRepository,
+    private val readListRepository: ReadListRepository,
+    private val animeRepository: TopAnimeRepository,
+    private val auth: FirebaseAuth,
+    private val firestore: FirebaseFirestore
+) : ViewModel() {
     private val _mangaList = MutableStateFlow<List<TopManga>>(emptyList())
     private val _animeList = MutableStateFlow<List<TopAnime>>(emptyList())
     val mangaList : StateFlow<List<TopManga>> = _mangaList
@@ -24,6 +31,7 @@ class HomepageViewModel(
     init{
         fetchTopManga()
         fetchTopAnime()
+        fetchUserData()
     }
 
     fun fetchTopManga(){
@@ -52,14 +60,36 @@ class HomepageViewModel(
     }
 
     fun toggleAddReadList(manga : TopManga, isInReadList: Boolean){
+        val uid = auth.currentUser?.uid ?: return
+
         viewModelScope.launch {
             if(isInReadList){
-                readListRepository.removeFromReadList(manga.id)
+                readListRepository.removeFromReadList(manga.id, uid)
             } else{
-                readListRepository.addToReadList(manga)
+                val readListItem = manga.toReadListEntity(uid)
+                readListRepository.addToReadList(readListItem)
             }
         }
     }
 
-    fun checkIsInReadList(id:Int): Flow<Boolean> = readListRepository.isInReadList(id)
+    fun checkIsInReadList(id:Int): Flow<Boolean> {
+        val uid = auth.currentUser?.uid
+        return if (uid != null) {
+            readListRepository.isInReadList(id, uid)
+        } else {
+            flowOf(false)
+        }
+    }
+    private val _userName = MutableStateFlow("Guest")
+    val userName: StateFlow<String> = _userName
+
+    fun fetchUserData() {
+        val uid = auth.currentUser?.uid
+        if (uid != null) {
+            firestore.collection("users").document(uid).get()
+                .addOnSuccessListener { document ->
+                    _userName.value = document.getString("name") ?: "User"
+                }
+        }
+    }
 }

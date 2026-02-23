@@ -5,9 +5,17 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 object Home
-
 @Serializable
-object SearchScreen
+object HomeDest
+@Serializable
+object MyListDest
+@Serializable
+object ProfileDest
+@Serializable
+data class SearchDest(
+    val isAnime: Boolean = true,
+    val isManga: Boolean = false
+)
 
 @Serializable
 object MyListScreen
@@ -22,3 +30,12 @@ object Main
 data class MangaDetailsDest(
     val mangaId: Int
 )
+@Serializable
+data class AnimeDetailsDest(
+    val animeId: Int
+)
+
+@Serializable
+object LoginDest
+@Serializable
+object RegisterDest

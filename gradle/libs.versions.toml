@@ -17,6 +17,10 @@ ksp = "2.0.21-1.0.27"
 lifecycle = "2.8.0"
 room = "2.6.1"
 navVersion = "2.8.5"
+firebaseDatabase = "22.0.1"
+firebaseFirestore = "26.1.0"
+firebaseAuth = "24.0.1"
+material3 = "1.4.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -56,6 +60,10 @@ room-compiler = { group = "androidx.room", name = "room-compiler", version.ref =
 
 # Navigation
 navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navVersion" }
+firebase-database = { group = "com.google.firebase", name = "firebase-database", version.ref = "firebaseDatabase" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore", version.ref = "firebaseFirestore" }
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version.ref = "firebaseAuth" }
+androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 
 [bundles]
 retrofit = [

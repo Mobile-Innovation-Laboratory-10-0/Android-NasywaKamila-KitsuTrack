@@ -1,6 +1,7 @@
 package com.example.tubesapp
 
 import android.app.Application
+import com.example.tubesapp.di.FirebaseModule
 import com.example.tubesapp.di.databaseModule
 import com.example.tubesapp.di.networkModule
 import com.example.tubesapp.di.repositoryModule
@@ -15,6 +16,7 @@ class TubesApp : Application() {
             androidContext(this@TubesApp)
             modules(
                 listOf(
+                    FirebaseModule,
                     repositoryModule,
                     networkModule,
                     viewModelModule,

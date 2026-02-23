@@ -13,5 +13,6 @@ data class ReadList(
     val type : String?,
     val synopsis : String?,
     val imageUrl: String,
-    val score : Double?
+    val score : Double?,
+    val userId: String
 )
