@@ -13,9 +13,9 @@
 - **Profile Customization** : Personalisasi akun dengan mengubah username sesuai keinginan.
 
 ## Screenshot
-| Home Screen | Detail Screen | Watchlist |
-|---|---|---|
-| 🖼️home | 🖼️ detail | 🖼️watchlist |
+| Home Screen | Detail Screen | ReadList | Login |
+|---|---|---|---|
+|![alt text](homescreen.png)| ![alt text](details.png) | ![alt text](ReadList.png) | ![alt text](login.png)|
 
 
 
@@ -30,3 +30,7 @@
 1. **Clone Repository**
    ```bash
    git clone [https://github.com/NasywaKml/KitsuTrack---Anime-Manga-Tracker-App.git](https://github.com/NasywaKml/KitsuTrack-Anime-Manga-Tracker-App.git)
+
+
+### Demo
+https://drive.google.com/drive/folders/103K4xru8p-trLNvbxVrnzrvvQkHRbRND?usp=sharing
